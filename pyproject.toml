@@ -14,3 +14,10 @@ dependencies = [
 # This is an application, not a distributable package, so uv should not
 # try to build or install the project itself.
 package = false
+
+# davey 0.2.0 changed the DAVE session API (transitions now require the caller
+# to invoke prepare_transition/execute_transition). discord.py 2.7.1 does not
+# call these, so voice connects but audio packets are never encrypted with the
+# negotiated key and the bot stays silent. Keep the 0.1.x API until discord.py
+# supports davey 0.2.
+constraint-dependencies = ["davey>=0.1.6,<0.2"]
